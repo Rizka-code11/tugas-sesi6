@@ -1,0 +1,131 @@
+{
+  "info": {
+    "_postman_id": "18d8c669-4732-4699-ad02-f2828b72068b",
+    "name": "Rizka H - Batch 13",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60819348",
+    "_collection_link": "https://go.postman.co/collection/60819348-18d8c669-4732-4699-ad02-f2828b72068b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Post Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Mengambil response JSON",
+              "const response = pm.response.json();",
+              "",
+              "// Menyimpan token",
+              "pm.collectionVariables.set(\"token\", response.token);",
+              "",
+              "// Assertion 1: Status Code",
+              "pm.test(\"Status Code Login adalah 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Assertion 2: Response Body",
+              "pm.test(\"Response Login memiliki token\", function () {",
+              "    pm.expect(response).to.have.property(\"token\");",
+              "    pm.expect(response.token).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"password\": \"belajarbareng\",\n    \"username\": \"belajarbareng\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://belajar-bareng.onrender.com/api/login",
+          "protocol": "https",
+          "host": [
+            "belajar-bareng",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Mengambil response JSON",
+              "const response = pm.response.json();",
+              "",
+              "// Assertion 1: Status Code",
+              "pm.test(\"Status Code GET Users adalah 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Assertion 2: Response Body",
+              "pm.test(\"Response memiliki data users\", function () {",
+              "    pm.expect(response).to.have.property(\"users\");",
+              "    pm.expect(response.users).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0m62}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://belajar-bareng.onrender.com/api/users",
+          "protocol": "https",
+          "host": [
+            "belajar-bareng",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "json_web_token_0m62",
+      "secret": true
+    }
+  ]
+}
